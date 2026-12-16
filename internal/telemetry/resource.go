@@ -15,7 +15,7 @@ import (
 	// ErrSchemaURLConflict AND a schemaless resource when they disagree, so a
 	// drift here exports telemetry with no schema and nothing fails loudly.
 	// If the SDK is upgraded, this import moves with it.
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 // buildResource assembles the OTel Resource every signal is stamped with. res

@@ -17,8 +17,8 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/propagation"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
-	"go.opentelemetry.io/otel/semconv/v1.43.0/httpconv"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
+	"go.opentelemetry.io/otel/semconv/v1.45.0/httpconv"
 	"go.opentelemetry.io/otel/trace"
 
 	"github.com/jacaudi/diyddns/internal/shared"
@@ -279,12 +279,12 @@ func serverAddress(host string) string {
 }
 
 // knownHTTPMethods is the semconv-known method set, read from the pinned
-// go.opentelemetry.io/otel/semconv/v1.43.0/httpconv package's own
+// go.opentelemetry.io/otel/semconv/v1.45.0/httpconv package's own
 // RequestMethod* constants -- NOT hand-typed. That package lists TEN methods,
 // not the nine RFC 9110 verbs alone: it also carries QUERY, the
 // httpbis-safe-method-w-body draft method semconv's own attribute_group.go
 // documents alongside RFC 9110 and RFC 5789 (PATCH) as sources for the
-// "known" set (attribute_group.go:7222-7226 in the pinned semconv).
+// "known" set (attribute_group.go:7939-7942 in the pinned semconv).
 var knownHTTPMethods = map[string]struct{}{
 	string(httpconv.RequestMethodConnect): {},
 	string(httpconv.RequestMethodDelete):  {},
@@ -302,12 +302,12 @@ var knownHTTPMethods = map[string]struct{}{
 // to httpconv.RequestMethodOther ("_OTHER"), per semconv's http.request.method
 // definition: "If the HTTP request method is not known to instrumentation, it
 // MUST set the http.request.method attribute to _OTHER"
-// (attribute_group.go:7228-7229, pinned semconv v1.43.0).
+// (attribute_group.go:7944-7945, pinned semconv v1.45.0).
 //
 // Matching is CASE-SENSITIVE, deliberately: the same definition also states
 // "HTTP method names are case-sensitive and http.request.method attribute
 // value MUST match a known HTTP method name exactly" (attribute_group.go:
-// 7249-7250) -- so "get" is not "GET" and normalizes to _OTHER exactly like
+// 7965-7966) -- so "get" is not "GET" and normalizes to _OTHER exactly like
 // any other unknown token.
 //
 // Without this, Go's net/http server accepts any RFC 9110 token as a method
