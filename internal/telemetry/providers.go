@@ -16,7 +16,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
 	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
-	"go.opentelemetry.io/otel/semconv/v1.43.0/httpconv"
+	"go.opentelemetry.io/otel/semconv/v1.45.0/httpconv"
 
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
@@ -239,7 +239,7 @@ func newRequestDuration(meter metric.Meter) (metric.Float64Histogram, error) {
 //
 // The names are deliberately in a diyddns. namespace. OTel semconv defines
 // db.client.connection.wait_time as a Float64Histogram of per-acquisition wait
-// (semconv/v1.43.0/dbconv/metric.go:1595-1598: ClientConnectionWaitTime embeds
+// (semconv/v1.45.0/dbconv/metric.go:2044-2046: ClientConnectionWaitTime embeds
 // metric.Float64Histogram); these are cumulative counters fed from DBStats, a
 // different instrument type with different meaning, so reusing the reserved
 // name would be a duplicate-name conflict for any pipeline also carrying the
